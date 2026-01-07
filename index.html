@@ -8,120 +8,24 @@
     :root{
       --bg: #0b7a2a;
       --fg: #ffffff;
-      --muted: rgba(255,255,255,.78);
-      --card: rgba(255,255,255,.08);
-      --stroke: rgba(255,255,255,.14);
+      --muted: rgba(255,255,255,.75);
+      --card: rgba(255,255,255,.10);
+      --stroke: rgba(255,255,255,.18);
     }
+
     html, body { height: 100%; }
+
     body{
       margin:0;
       background: var(--bg);
       color: var(--fg);
-      font-family: ui-serif, "New York", "Times New Roman", Georgia, serif;
+      font-family: Arial, Helvetica, system-ui, -apple-system, sans-serif;
       display:flex;
       align-items:center;
       justify-content:center;
     }
+
     .wrap{
-      width: min(720px, 92vw);
-      padding: 18px;
-    }
-    .title{
-      letter-spacing: .02em;
-      font-size: 16px;
-      color: var(--muted);
-      margin: 0 0 12px;
-    }
-    .grid{
-      display:grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    @media (min-width: 560px){
-      .grid{ grid-template-columns: 1fr 1fr; }
-    }
-    .card{
-      background: var(--card);
-      border: 1px solid var(--stroke);
-      border-radius: 14px;
-      padding: 14px;
-      backdrop-filter: blur(6px);
-    }
-    .city{
-      font-size: 14px;
-      color: var(--muted);
-      margin: 0 0 6px;
-      display:flex;
-      justify-content:space-between;
-      gap: 10px;
-    }
-    .time{
-      font-size: 28px;
-      margin: 0;
-      font-variant-numeric: tabular-nums;
-    }
-    .date{
-      margin-top: 6px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <p class="title">World Clock</p>
-    <div class="grid" id="grid"></div>
-  </div>
+      width: min(520px, 94vw);
+      padding: 18p
 
-  <script>
-    const ZONES = [
-      { label: "San Francisco", tz: "America/Los_Angeles" },
-      { label: "Atlanta",       tz: "America/New_York" },
-      { label: "Buenos Aires",  tz: "America/Argentina/Buenos_Aires" },
-      { label: "London",        tz: "Europe/London" },
-      { label: "Rome",          tz: "Europe/Rome" }
-    ];
-
-    const grid = document.getElementById("grid");
-
-    function makeCard({label,tz}){
-      return `
-      <div class="card">
-        <div class="city"><span>${label}</span><span>${tz}</span></div>
-        <p class="time" data-tz="${tz}">--:--:--</p>
-        <div class="date" data-date="${tz}">----</div>
-      </div>`;
-    }
-
-    grid.innerHTML = ZONES.map(makeCard).join("");
-
-    function tick(){
-      const now = new Date();
-      document.querySelectorAll(".time").forEach(el => {
-        const tz = el.getAttribute("data-tz");
-        const parts = new Intl.DateTimeFormat("en-US", {
-          timeZone: tz,
-          hour:"2-digit", minute:"2-digit", second:"2-digit",
-          hour12:false
-        }).formatToParts(now);
-
-        const h = parts.find(p=>p.type==="hour")?.value ?? "00";
-        const m = parts.find(p=>p.type==="minute")?.value ?? "00";
-        const s = parts.find(p=>p.type==="second")?.value ?? "00";
-        el.textContent = `${h}:${m}:${s}`;
-      });
-
-      document.querySelectorAll(".date").forEach(el => {
-        const tz = el.getAttribute("data-date");
-        el.textContent = new Intl.DateTimeFormat("en-US", {
-          timeZone: tz,
-          weekday:"short", month:"short", day:"2-digit"
-        }).format(now);
-      });
-    }
-
-    tick();
-    setInterval(tick, 1000);
-  </script>
-</body>
-</html>
